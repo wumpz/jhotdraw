@@ -241,8 +241,9 @@ public class CreationTool extends AbstractTool implements CoordinateDataSupplier
     getView().clearSelection();
     createdFigure = createFigure();
     Point2D.Double p = constrainPoint(viewToDrawing(anchor), createdFigure);
-    anchor.x = evt.getX();
-    anchor.y = evt.getY();
+    var ap = getView().drawingToView(p);
+    anchor.x = ap.x;
+    anchor.y = ap.y;
     setFigureBounds(createdFigure, p, p);
     //    getDrawing().add(createdFigure);
     //    fireFigureCreated(createdFigure);
@@ -255,8 +256,7 @@ public class CreationTool extends AbstractTool implements CoordinateDataSupplier
       Point2D.Double p = constrainPoint(new Point(evt.getX(), evt.getY()), createdFigure);
       var areaBefore = createdFigure.getDrawingArea(getView().getScaleFactor());
       createdFigure.willChange();
-      setFigureBounds(
-          createdFigure, constrainPoint(new Point(anchor.x, anchor.y), createdFigure), p);
+      setFigureBounds(createdFigure, viewToDrawing(anchor), p);
       createdFigure.changed();
       var areaAfter = createdFigure.getDrawingArea(getView().getScaleFactor());
       areaAfter.add(areaBefore);
@@ -414,14 +414,21 @@ public class CreationTool extends AbstractTool implements CoordinateDataSupplier
     if (this.createdFigure == null) {
       return null;
     }
-    var b = this.createdFigure.getBounds();
 
-    List<Point2D.Double> list = new ArrayList<>();
-    list.add(new Point2D.Double(b.x, b.y));
-    if (b.width != 0 || b.height != 0) {
-      list.add(new Point2D.Double(b.x + b.width, b.y + b.height));
+    if (this.createdFigure instanceof CoordinateDataSupplier cds)
+      return cds.getConstrainerCoordinates(before, after);
+    else {
+      var b = this.createdFigure.getBounds();
+
+      List<Point2D.Double> list = new ArrayList<>();
+      if (this.anchorIsCenterOfBoundingBox)
+        list.add(new Point2D.Double(b.getCenterX(), b.getCenterY()));
+      else list.add(new Point2D.Double(b.x, b.y));
+      if (b.width != 0 || b.height != 0) {
+        list.add(new Point2D.Double(b.x + b.width, b.y + b.height));
+      }
+
+      return new CoordinateData(list.toArray(Point2D.Double[]::new), list.size());
     }
-
-    return new CoordinateData(list.toArray(Point2D.Double[]::new), list.size());
   }
 }
