@@ -25,7 +25,9 @@ import org.jhotdraw.draw.event.SelectionComponentRepainter;
 import org.jhotdraw.draw.gui.JAttributeSlider;
 import org.jhotdraw.draw.gui.JAttributeTextField;
 import org.jhotdraw.gui.JPopupButton;
-import org.jhotdraw.gui.action.ButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonKind;
+import org.jhotdraw.gui.action.ColorButtonSpec;
 import org.jhotdraw.gui.plaf.palette.PaletteButtonUI;
 import org.jhotdraw.gui.plaf.palette.PaletteColorChooserUI;
 import org.jhotdraw.gui.plaf.palette.PaletteFormattedTextFieldUI;
@@ -85,15 +87,16 @@ public class FillToolBar extends AbstractToolBar {
         "attribute.fillColor", labels, defaultAttributes, new Rectangle(3, 3, 10, 10), disposables);
          *
          */
-        btn = ButtonFactory.createSelectionColorChooserButton(
-            editor,
-            FILL_COLOR,
-            "attribute.fillColor",
-            labels,
-            defaultAttributes,
-            new Rectangle(3, 3, 10, 10),
-            PaletteColorChooserUI.class,
-            disposables);
+        btn = new ColorButtonFactory()
+            .createColorChooserButton(
+                ColorButtonSpec.builder(editor, FILL_COLOR, "attribute.fillColor")
+                    .labels(labels)
+                    .defaultAttributes(defaultAttributes)
+                    .colorShape(new Rectangle(3, 3, 10, 10))
+                    .build(),
+                ColorButtonKind.SELECTION,
+                PaletteColorChooserUI.class,
+                disposables);
         btn.setUI((PaletteButtonUI) PaletteButtonUI.createUI(btn));
         // ((JPopupButton) btn).setAction(null, null);
         gbc = new GridBagConstraints();
@@ -166,15 +169,16 @@ public class FillToolBar extends AbstractToolBar {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.FIRST_LINE_START;
         p1.add(colorField, gbc);
-        btn = ButtonFactory.createSelectionColorChooserButton(
-            editor,
-            FILL_COLOR,
-            "attribute.fillColor",
-            labels,
-            defaultAttributes,
-            new Rectangle(3, 3, 10, 10),
-            PaletteColorChooserUI.class,
-            disposables);
+        btn = new ColorButtonFactory()
+            .createColorChooserButton(
+                ColorButtonSpec.builder(editor, FILL_COLOR, "attribute.fillColor")
+                    .labels(labels)
+                    .defaultAttributes(defaultAttributes)
+                    .colorShape(new Rectangle(3, 3, 10, 10))
+                    .build(),
+                ColorButtonKind.SELECTION,
+                PaletteColorChooserUI.class,
+                disposables);
         btn.setUI((PaletteButtonUI) PaletteButtonUI.createUI(btn));
         // ((JPopupButton) btn).setAction(null, null);
         gbc = new GridBagConstraints();

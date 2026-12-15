@@ -37,6 +37,9 @@ import org.jhotdraw.draw.tool.CreationTool;
 import org.jhotdraw.editor.DefaultDrawingEditor;
 import org.jhotdraw.gui.JFileURIChooser;
 import org.jhotdraw.gui.action.ButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonKind;
+import org.jhotdraw.gui.action.ColorButtonSpec;
 import org.jhotdraw.samples.odg.figures.ODGGroupFigure;
 import org.jhotdraw.samples.odg.figures.ODGPathFigure;
 import org.jhotdraw.samples.odg.figures.ODGRectFigure;
@@ -139,27 +142,21 @@ public class ODGApplicationModel extends DefaultApplicationModel {
   }
 
   private void addColorButtonsTo(JToolBar bar, DrawingEditor editor) {
-    ResourceBundleUtil labels = ResourceBundleUtil.getBundle("org.jhotdraw.draw.Labels");
-    HashMap<AttributeKey<?>, Object> defaultAttributes = new HashMap<AttributeKey<?>, Object>();
-    STROKE_GRADIENT.put(defaultAttributes, (Gradient) null);
-    bar.add(ButtonFactory.createEditorColorButton(
-        editor,
-        STROKE_COLOR,
-        ButtonFactory.WEBSAVE_COLORS,
-        ButtonFactory.WEBSAVE_COLORS_COLUMN_COUNT,
-        "attribute.strokeColor",
-        labels,
-        defaultAttributes));
-    defaultAttributes = new HashMap<AttributeKey<?>, Object>();
-    FILL_GRADIENT.put(defaultAttributes, (Gradient) null);
-    bar.add(ButtonFactory.createEditorColorButton(
-        editor,
-        FILL_COLOR,
-        ButtonFactory.WEBSAVE_COLORS,
-        ButtonFactory.WEBSAVE_COLORS_COLUMN_COUNT,
-        "attribute.fillColor",
-        labels,
-        defaultAttributes));
+    ColorButtonFactory colorButtons = new ColorButtonFactory();
+    bar.add(colorButtons.createColorButton(
+        ColorButtonSpec.builder(editor, STROKE_COLOR, "attribute.strokeColor")
+            .swatches(
+                ColorButtonFactory.WEBSAVE_COLORS, ColorButtonFactory.WEBSAVE_COLORS_COLUMN_COUNT)
+            .defaultAttribute(STROKE_GRADIENT, null)
+            .build(),
+        ColorButtonKind.EDITOR));
+    bar.add(colorButtons.createColorButton(
+        ColorButtonSpec.builder(editor, FILL_COLOR, "attribute.fillColor")
+            .swatches(
+                ColorButtonFactory.WEBSAVE_COLORS, ColorButtonFactory.WEBSAVE_COLORS_COLUMN_COUNT)
+            .defaultAttribute(FILL_GRADIENT, null)
+            .build(),
+        ColorButtonKind.EDITOR));
   }
 
   private void addStrokeButtonsTo(JToolBar bar, DrawingEditor editor) {

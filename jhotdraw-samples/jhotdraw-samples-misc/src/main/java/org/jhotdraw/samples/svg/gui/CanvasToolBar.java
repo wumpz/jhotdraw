@@ -25,7 +25,9 @@ import org.jhotdraw.draw.event.DrawingComponentRepainter;
 import org.jhotdraw.draw.gui.JAttributeSlider;
 import org.jhotdraw.draw.gui.JAttributeTextField;
 import org.jhotdraw.gui.JPopupButton;
-import org.jhotdraw.gui.action.ButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonFactory;
+import org.jhotdraw.gui.action.ColorButtonKind;
+import org.jhotdraw.gui.action.ColorButtonSpec;
 import org.jhotdraw.gui.plaf.palette.PaletteButtonUI;
 import org.jhotdraw.gui.plaf.palette.PaletteColorChooserUI;
 import org.jhotdraw.gui.plaf.palette.PaletteFormattedTextFieldUI;
@@ -66,15 +68,15 @@ public class CanvasToolBar extends AbstractToolBar {
         AbstractButton btn;
         AbstractSelectedAction d;
         // Fill color
-        btn = ButtonFactory.createDrawingColorChooserButton(
-            editor,
-            CANVAS_FILL_COLOR,
-            "attribute.canvasFillColor",
-            labels,
-            null,
-            new Rectangle(3, 3, 10, 10),
-            PaletteColorChooserUI.class,
-            disposables);
+        btn = new ColorButtonFactory()
+            .createColorChooserButton(
+                ColorButtonSpec.builder(editor, CANVAS_FILL_COLOR, "attribute.canvasFillColor")
+                    .labels(labels)
+                    .colorShape(new Rectangle(3, 3, 10, 10))
+                    .build(),
+                ColorButtonKind.DRAWING,
+                PaletteColorChooserUI.class,
+                disposables);
         btn.setUI((PaletteButtonUI) PaletteButtonUI.createUI(btn));
         disposables.add(new DrawingComponentRepainter(editor, btn));
         ((JPopupButton) btn).setAction(null, null);
@@ -207,15 +209,15 @@ public class CanvasToolBar extends AbstractToolBar {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.FIRST_LINE_START;
         p1.add(colorField, gbc);
-        btn = ButtonFactory.createDrawingColorChooserButton(
-            editor,
-            CANVAS_FILL_COLOR,
-            "attribute.canvasFillColor",
-            labels,
-            null,
-            new Rectangle(3, 3, 10, 10),
-            PaletteColorChooserUI.class,
-            disposables);
+        btn = new ColorButtonFactory()
+            .createColorChooserButton(
+                ColorButtonSpec.builder(editor, CANVAS_FILL_COLOR, "attribute.canvasFillColor")
+                    .labels(labels)
+                    .colorShape(new Rectangle(3, 3, 10, 10))
+                    .build(),
+                ColorButtonKind.DRAWING,
+                PaletteColorChooserUI.class,
+                disposables);
         btn.setUI((PaletteButtonUI) PaletteButtonUI.createUI(btn));
         disposables.add(new DrawingComponentRepainter(editor, btn));
         ((JPopupButton) btn).setAction(null, null);
