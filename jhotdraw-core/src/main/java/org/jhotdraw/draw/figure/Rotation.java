@@ -40,10 +40,12 @@ public interface Rotation {
    */
   default void showGraphicalRotationHint(boolean show) {}
 
-	/// For some elements the rotation value may not be stored. If we rotate a Polygon,
-	/// then the coordinates are transformed using an affine transformation. So the rotated
-	/// geometry is stored. If a rotation is restored then the already rotated geometry is
-	/// rotated again. So this method should be used by the storing mechanism.
+	/**
+	 * For some elements the rotation value may not be stored. If we rotate a Polygon,
+	 * then the coordinates are transformed using an affine transformation. So the rotated
+	 * geometry is stored. If a rotation is restored then the already rotated geometry is
+	 * rotated again. So this method should be used by the storing mechanism.
+	 */
   default boolean storeRotation() {
     return true;
   }
