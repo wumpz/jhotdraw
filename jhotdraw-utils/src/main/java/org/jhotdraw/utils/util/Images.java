@@ -45,8 +45,8 @@ public class Images {
    */
   public static BufferedImage toBufferedImage(RenderedImage rImg) {
     BufferedImage image;
-    if (rImg instanceof BufferedImage) {
-      image = (BufferedImage) rImg;
+    if (rImg instanceof BufferedImage bufferedImage) {
+      image = bufferedImage;
     } else {
       Raster r = rImg.getData();
       WritableRaster wr = WritableRaster.createWritableRaster(r.getSampleModel(), null);
@@ -58,8 +58,8 @@ public class Images {
   }
 
   public static BufferedImage toBufferedImage(Image image) {
-    if (image instanceof BufferedImage) {
-      return (BufferedImage) image;
+    if (image instanceof BufferedImage bufferedImage) {
+      return bufferedImage;
     }
     // This code ensures that all the pixels in the image are loaded
     image = new ImageIcon(image).getImage();
@@ -125,8 +125,7 @@ public class Images {
    */
   public static boolean hasAlpha(Image image) {
     // If buffered image, the color model is readily available
-    if (image instanceof BufferedImage) {
-      BufferedImage bimage = (BufferedImage) image;
+    if (image instanceof BufferedImage bimage) {
       return bimage.getColorModel().hasAlpha();
     }
     // Use a pixel grabber to retrieve the image's color model;

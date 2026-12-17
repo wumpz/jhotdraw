@@ -154,18 +154,18 @@ public class JSheet extends JDialog {
         Point ownerLoc = owner.getLocation();
         Point sheetLoc;
         if (isShowAsSheet()) {
-          if (owner instanceof JFrame) {
+          if (owner instanceof JFrame jFrame) {
             sheetLoc = new Point(
                 ownerLoc.x + (owner.getWidth() - getWidth()) / 2,
                 ownerLoc.y
                     + owner.getInsets().top
-                    + ((JFrame) owner).getRootPane().getContentPane().getY());
-          } else if (owner instanceof JDialog) {
+                    + jFrame.getRootPane().getContentPane().getY());
+          } else if (owner instanceof JDialog jDialog) {
             sheetLoc = new Point(
                 ownerLoc.x + (owner.getWidth() - getWidth()) / 2,
                 ownerLoc.y
                     + owner.getInsets().top
-                    + ((JDialog) owner).getRootPane().getContentPane().getY());
+                    + jDialog.getRootPane().getContentPane().getY());
           } else {
             sheetLoc = new Point(
                 ownerLoc.x + (owner.getWidth() - getWidth()) / 2,
@@ -195,8 +195,8 @@ public class JSheet extends JDialog {
         if (isShowAsSheet()) {
           owner.addComponentListener(ownerMovementHandler);
         } else {
-          if (owner instanceof Frame) {
-            setTitle(((Frame) owner).getTitle());
+          if (owner instanceof Frame frame) {
+            setTitle(frame.getTitle());
           }
         }
       }
@@ -269,10 +269,10 @@ public class JSheet extends JDialog {
   @SuppressWarnings("deprecation")
   protected void hide0() {
     JRootPane rp = null;
-    if (getOwner() instanceof JFrame) {
-      rp = ((JFrame) getOwner()).getRootPane();
-    } else if (getOwner() instanceof JDialog) {
-      rp = ((JDialog) getOwner()).getRootPane();
+    if (getOwner() instanceof JFrame jFrame) {
+      rp = jFrame.getRootPane();
+    } else if (getOwner() instanceof JDialog jDialog) {
+      rp = jDialog.getRootPane();
     }
     if (rp != null && !isDocumentModalitySupported()) {
       Component blockingComponent = rp.getGlassPane();
@@ -288,10 +288,10 @@ public class JSheet extends JDialog {
   @SuppressWarnings("deprecation")
   protected void show0() {
     JRootPane rp = null;
-    if (getOwner() instanceof JFrame) {
-      rp = ((JFrame) getOwner()).getRootPane();
-    } else if (getOwner() instanceof JDialog) {
-      rp = ((JDialog) getOwner()).getRootPane();
+    if (getOwner() instanceof JFrame jFrame) {
+      rp = jFrame.getRootPane();
+    } else if (getOwner() instanceof JDialog jDialog) {
+      rp = jDialog.getRootPane();
     }
     if (rp != null && !isDocumentModalitySupported()) {
       ownersGlassPane = rp.getGlassPane();
@@ -453,8 +453,8 @@ public class JSheet extends JDialog {
       option = JOptionPane.CLOSED_OPTION;
     } else {
       if (pane.getOptions() == null) {
-        if (value instanceof Integer) {
-          option = ((Integer) value);
+        if (value instanceof Integer integer) {
+          option = integer;
         } else {
           option = JOptionPane.CLOSED_OPTION;
         }
@@ -919,9 +919,9 @@ public class JSheet extends JDialog {
     Window window = getWindowForComponent(parent);
     final JSheet sheet;
     boolean isUndecorated;
-    if (window instanceof Frame) {
-      isUndecorated = ((Frame) window).isUndecorated();
-      sheet = new JSheet((Frame) window);
+    if (window instanceof Frame frame) {
+      isUndecorated = frame.isUndecorated();
+      sheet = new JSheet(frame);
     } else {
       isUndecorated = ((Dialog) window).isUndecorated();
       sheet = new JSheet((Dialog) window);
@@ -1148,9 +1148,9 @@ public class JSheet extends JDialog {
     Frame frame = parent instanceof Frame
         ? (Frame) parent
         : (Frame) SwingUtilities.getAncestorOfClass(Frame.class, parent);
-    if (chooser instanceof JFileChooser) {
-      String title = ((JFileChooser) chooser).getUI().getDialogTitle((JFileChooser) chooser);
-      ((JFileChooser) chooser).getAccessibleContext().setAccessibleDescription(title);
+    if (chooser instanceof JFileChooser jFileChooser) {
+      String title = jFileChooser.getUI().getDialogTitle(jFileChooser);
+      jFileChooser.getAccessibleContext().setAccessibleDescription(title);
     }
     final JSheet sheet = new JSheet(frame);
     sheet.addSheetListener(listener);

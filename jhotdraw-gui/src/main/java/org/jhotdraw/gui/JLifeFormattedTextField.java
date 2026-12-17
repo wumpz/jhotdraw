@@ -127,14 +127,14 @@ public class JLifeFormattedTextField extends JFormattedTextField {
 
   /** Returns an AbstractFormatterFactory suitable for the passed in Object type. */
   private AbstractFormatterFactory getDefaultFormatterFactory(Object type) {
-    if (type instanceof DateFormat) {
-      return new DefaultFormatterFactory(new DateFormatter((DateFormat) type));
+    if (type instanceof DateFormat dateFormat) {
+      return new DefaultFormatterFactory(new DateFormatter(dateFormat));
     }
-    if (type instanceof NumberFormat) {
-      return new DefaultFormatterFactory(new NumberFormatter((NumberFormat) type));
+    if (type instanceof NumberFormat numberFormat) {
+      return new DefaultFormatterFactory(new NumberFormatter(numberFormat));
     }
-    if (type instanceof Format) {
-      return new DefaultFormatterFactory(new InternationalFormatter((Format) type));
+    if (type instanceof Format format) {
+      return new DefaultFormatterFactory(new InternationalFormatter(format));
     }
     if (type instanceof Date) {
       return new DefaultFormatterFactory(new DateFormatter());

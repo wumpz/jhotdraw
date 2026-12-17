@@ -208,8 +208,8 @@ public abstract class AbstractTool extends AbstractBean implements Tool {
   @Override
   public void keyPressed(KeyEvent evt) {
     if (!evt.isConsumed()) {
-      if (evt.getSource() instanceof Container) {
-        editor.setActiveView(editor.findView((Container) evt.getSource()));
+      if (evt.getSource() instanceof Container container) {
+        editor.setActiveView(editor.findView(container));
       }
       Object obj = null;
       if (inputMap != null) {
@@ -224,8 +224,8 @@ public abstract class AbstractTool extends AbstractBean implements Tool {
         }
       }
       ActionListener al = null;
-      if (obj instanceof ActionListener) {
-        al = (ActionListener) obj;
+      if (obj instanceof ActionListener actionListener) {
+        al = actionListener;
       } else if (obj != null) {
         // Lookup the action map of the tool
         if (actionMap != null) {

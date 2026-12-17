@@ -211,6 +211,7 @@ public abstract class AbstractAttributedFigure implements Figure, Cloneable {
     modified = true;
   }
 
+  @Override
   public void resetModified() {
     modified = false;
   }

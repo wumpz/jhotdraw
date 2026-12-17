@@ -524,8 +524,8 @@ public class DefaultFontChooserModel extends AbstractFontChooserModel {
   @Override
   public boolean isEditable(MutableTreeNode node) {
     boolean result = true;
-    if (node instanceof FontFaceNode) {
-      result &= ((FontFaceNode) node).isEditable();
+    if (node instanceof FontFaceNode fontFaceNode) {
+      result &= fontFaceNode.isEditable();
       node = (MutableTreeNode) node.getParent();
     }
     if (result && (node instanceof FontFamilyNode)) {

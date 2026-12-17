@@ -154,8 +154,7 @@ public abstract class Insets2D implements Cloneable, Serializable {
    */
   @Override
   public boolean equals(Object obj) {
-    if (obj instanceof Insets2D) {
-      Insets2D that = (Insets2D) obj;
+    if (obj instanceof Insets2D that) {
       return ((getTop() == that.getTop())
           && (getLeft() == that.getLeft())
           && (getBottom() == that.getBottom())

@@ -140,9 +140,8 @@ public class PaletteToolBarBorder extends AbstractBorder implements SwingConstan
       newInsets = new Insets(0, 0, 0, 0);
     }
     JComponent c = (JComponent) component;
-    if (c.getClientProperty(PaletteToolBarUI.TOOLBAR_INSETS_OVERRIDE_PROPERTY) instanceof Insets) {
-      Insets override =
-          (Insets) c.getClientProperty(PaletteToolBarUI.TOOLBAR_INSETS_OVERRIDE_PROPERTY);
+    if (c.getClientProperty(PaletteToolBarUI.TOOLBAR_INSETS_OVERRIDE_PROPERTY)
+        instanceof Insets override) {
       newInsets.top = override.top;
       newInsets.left = override.left;
       newInsets.bottom = override.bottom;

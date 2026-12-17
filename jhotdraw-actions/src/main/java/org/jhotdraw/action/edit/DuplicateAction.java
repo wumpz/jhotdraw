@@ -70,8 +70,8 @@ public class DuplicateAction extends AbstractSelectionAction {
           KeyboardFocusManager.getCurrentKeyboardFocusManager().getPermanentFocusOwner();
     }
     if (c != null && c.isEnabled()) {
-      if (c instanceof EditableComponent) {
-        ((EditableComponent) c).duplicate();
+      if (c instanceof EditableComponent editableComponent) {
+        editableComponent.duplicate();
       } else {
         c.getToolkit().beep();
       }

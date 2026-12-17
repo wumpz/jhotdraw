@@ -120,8 +120,8 @@ public class DefaultDrawingEditor extends AbstractBean implements DrawingEditor 
         v.removeMouseListener(tool);
         v.removeMouseMotionListener(tool);
         v.removeKeyListener(tool);
-        if (tool instanceof MouseWheelListener) {
-          v.removeMouseWheelListener((MouseWheelListener) tool);
+        if (tool instanceof MouseWheelListener mouseWheelListener) {
+          v.removeMouseWheelListener(mouseWheelListener);
         }
       }
       tool.deactivate(this);
@@ -134,8 +134,8 @@ public class DefaultDrawingEditor extends AbstractBean implements DrawingEditor 
         v.addMouseListener(tool);
         v.addMouseMotionListener(tool);
         v.addKeyListener(tool);
-        if (tool instanceof MouseWheelListener) {
-          v.addMouseWheelListener((MouseWheelListener) tool);
+        if (tool instanceof MouseWheelListener mouseWheelListener) {
+          v.addMouseWheelListener(mouseWheelListener);
         }
       }
       tool.addToolListener(toolHandler);
@@ -277,6 +277,7 @@ public class DefaultDrawingEditor extends AbstractBean implements DrawingEditor 
     });
   }
 
+  @Override
   public void removeAllDefaultAttributes() {
     new HashSet<AttributeKey>(defaultAttributes.keySet())
         .forEach(key -> removeDefaultAttribute(key));

@@ -22,7 +22,7 @@ public class StyleManager {
   private java.util.List<CSSRule> rules;
 
   public StyleManager() {
-    rules = new ArrayList<CSSRule>();
+    rules = new ArrayList<>();
   }
 
   public void add(CSSRule rule) {

@@ -159,8 +159,8 @@ public class JavaPrimitivesDOMFactory implements DOMFactory {
     } else if (o instanceof DOMStorable) {
       // ((DOMStorable) o).write(out);
       LOG.warning("direct call of DOMOutput from JavaPrimitivesDOMFactory removed");
-    } else if (o instanceof String) {
-      out.addText((String) o);
+    } else if (o instanceof String string) {
+      out.addText(string);
     } else if (o instanceof Integer) {
       out.addText(o.toString());
     } else if (o instanceof Long) {
@@ -171,67 +171,57 @@ public class JavaPrimitivesDOMFactory implements DOMFactory {
       out.addText(o.toString());
     } else if (o instanceof Boolean) {
       out.addText(o.toString());
-    } else if (o instanceof Color) {
-      Color c = (Color) o;
+    } else if (o instanceof Color c) {
       out.addAttribute("rgba", "#" + Integer.toHexString(c.getRGB()));
-    } else if (o instanceof byte[]) {
-      byte[] a = (byte[]) o;
+    } else if (o instanceof byte[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("byte");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof boolean[]) {
-      boolean[] a = (boolean[]) o;
+    } else if (o instanceof boolean[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("boolean");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof char[]) {
-      char[] a = (char[]) o;
+    } else if (o instanceof char[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("char");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof short[]) {
-      short[] a = (short[]) o;
+    } else if (o instanceof short[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("short");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof int[]) {
-      int[] a = (int[]) o;
+    } else if (o instanceof int[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("int");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof long[]) {
-      long[] a = (long[]) o;
+    } else if (o instanceof long[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("long");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof float[]) {
-      float[] a = (float[]) o;
+    } else if (o instanceof float[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("float");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof double[]) {
-      double[] a = (double[]) o;
+    } else if (o instanceof double[] a) {
       for (int i = 0; i < a.length; i++) {
         out.openElement("double");
         write(out, a[i]);
         out.closeElement();
       }
-    } else if (o instanceof Font) {
-      Font f = (Font) o;
+    } else if (o instanceof Font f) {
       out.addAttribute("name", f.getName());
       out.addAttribute("style", f.getStyle());
       out.addAttribute("size", f.getSize());
@@ -280,37 +270,37 @@ public class JavaPrimitivesDOMFactory implements DOMFactory {
     } else if ("byteArray".equals(tagName)) {
       byte[] a = new byte[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Byte) in.readObject(i)).byteValue();
+        a[i] = ((Byte) in.readObject(i));
       }
       o = a;
     } else if ("shortArray".equals(tagName)) {
       short[] a = new short[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Short) in.readObject(i)).shortValue();
+        a[i] = ((Short) in.readObject(i));
       }
       o = a;
     } else if ("intArray".equals(tagName)) {
       int[] a = new int[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Integer) in.readObject(i)).intValue();
+        a[i] = ((Integer) in.readObject(i));
       }
       o = a;
     } else if ("longArray".equals(tagName)) {
       long[] a = new long[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Long) in.readObject(i)).longValue();
+        a[i] = ((Long) in.readObject(i));
       }
       o = a;
     } else if ("floatArray".equals(tagName)) {
       float[] a = new float[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Float) in.readObject(i)).floatValue();
+        a[i] = ((Float) in.readObject(i));
       }
       o = a;
     } else if ("doubleArray".equals(tagName)) {
       double[] a = new double[in.getElementCount()];
       for (int i = 0; i < a.length; i++) {
-        a[i] = ((Double) in.readObject(i)).doubleValue();
+        a[i] = ((Double) in.readObject(i));
       }
       o = a;
     } else {

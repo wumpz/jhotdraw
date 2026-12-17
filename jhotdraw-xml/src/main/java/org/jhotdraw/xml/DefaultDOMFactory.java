@@ -28,14 +28,14 @@ public class DefaultDOMFactory extends JavaPrimitivesDOMFactory {
 
   private final HashMap<String, ClassRegistration> REGISTRATION = new HashMap<>();
 
-  private final HashMap<Class<?>, String> ENUM_TO_NAME = new HashMap<Class<?>, String>();
-  private final HashMap<String, Class<?>> NAME_TO_ENUM = new HashMap<String, Class<?>>();
+  private final HashMap<Class<?>, String> ENUM_TO_NAME = new HashMap<>();
+  private final HashMap<String, Class<?>> NAME_TO_ENUM = new HashMap<>();
 
   @SuppressWarnings("rawtypes")
-  private static final HashMap<Enum, String> ENUM_TO_VALUE = new HashMap<Enum, String>();
+  private static final HashMap<Enum, String> ENUM_TO_VALUE = new HashMap<>();
 
   @SuppressWarnings("rawtypes")
-  private static final HashMap<String, Set<Enum>> VALUE_TO_ENUM = new HashMap<String, Set<Enum>>();
+  private static final HashMap<String, Set<Enum>> VALUE_TO_ENUM = new HashMap<>();
 
   public DefaultDOMFactory() {}
 
@@ -93,7 +93,7 @@ public class DefaultDOMFactory extends JavaPrimitivesDOMFactory {
     if (VALUE_TO_ENUM.containsKey(value)) {
       enums = VALUE_TO_ENUM.get(value);
     } else {
-      enums = new HashSet<Enum>();
+      enums = new HashSet<>();
       VALUE_TO_ENUM.put(value, enums);
     }
     enums.add(e);

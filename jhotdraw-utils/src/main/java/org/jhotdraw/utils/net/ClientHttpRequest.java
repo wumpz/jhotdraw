@@ -265,8 +265,8 @@ public class ClientHttpRequest {
    * @throws IOException
    */
   public void setParameter(String name, Object object) throws IOException {
-    if (object instanceof File) {
-      setParameter(name, (File) object);
+    if (object instanceof File file) {
+      setParameter(name, file);
     } else {
       setParameter(name, object.toString());
     }

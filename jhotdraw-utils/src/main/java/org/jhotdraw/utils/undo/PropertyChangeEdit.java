@@ -123,8 +123,7 @@ public class PropertyChangeEdit extends AbstractUndoableEdit {
    */
   @Override
   public boolean addEdit(UndoableEdit anEdit) {
-    if (anEdit instanceof PropertyChangeEdit) {
-      PropertyChangeEdit that = (PropertyChangeEdit) anEdit;
+    if (anEdit instanceof PropertyChangeEdit that) {
       if (that.source == this.source && that.propertyName.equals(this.propertyName)) {
         this.newValue = that.newValue;
         return true;

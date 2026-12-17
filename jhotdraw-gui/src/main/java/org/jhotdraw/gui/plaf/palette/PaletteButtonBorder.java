@@ -32,8 +32,8 @@ public class PaletteButtonBorder implements Border, UIResource {
 
   @Override
   public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
-    if (c instanceof AbstractButton) {
-      paintBorder((AbstractButton) c, g, x, y, width, height);
+    if (c instanceof AbstractButton abstractButton) {
+      paintBorder(abstractButton, g, x, y, width, height);
     }
   }
 
@@ -76,9 +76,8 @@ public class PaletteButtonBorder implements Border, UIResource {
 
   private String getSegmentPosition(Component c) {
     String segmentPosition = null;
-    if (c instanceof JComponent) {
-      segmentPosition =
-          (String) ((JComponent) c).getClientProperty("Palette.Component.segmentPosition");
+    if (c instanceof JComponent jComponent) {
+      segmentPosition = (String) jComponent.getClientProperty("Palette.Component.segmentPosition");
     }
     return (segmentPosition == null) ? "only" : segmentPosition;
   }

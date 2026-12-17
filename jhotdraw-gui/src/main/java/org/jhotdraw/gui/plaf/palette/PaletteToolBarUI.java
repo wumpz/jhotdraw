@@ -437,10 +437,10 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     }
     JDialog dialog;
     Window window = SwingUtilities.getWindowAncestor(toolbar);
-    if (window instanceof Frame) {
-      dialog = new ToolBarDialog((Frame) window, toolbar.getName(), false);
-    } else if (window instanceof Dialog) {
-      dialog = new ToolBarDialog((Dialog) window, toolbar.getName(), false);
+    if (window instanceof Frame frame) {
+      dialog = new ToolBarDialog(frame, toolbar.getName(), false);
+    } else if (window instanceof Dialog dialog1) {
+      dialog = new ToolBarDialog(dialog1, toolbar.getName(), false);
     } else {
       dialog = new ToolBarDialog((Frame) null, toolbar.getName(), false);
     }
@@ -462,8 +462,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     if (floatingToolBar == null) {
       floatingToolBar = createFloatingWindow(toolBar);
     }
-    if (floatingToolBar instanceof Window) {
-      frame = (Window) floatingToolBar;
+    if (floatingToolBar instanceof Window window) {
+      frame = window;
     }
     DragWindow w = new DragWindow(frame);
     JRootPane rp = ((RootPaneContainer) w).getRootPane();
@@ -514,8 +514,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     // Put rollover borders on buttons
     Component[] components = c.getComponents();
     for (int i = 0; i < components.length; ++i) {
-      if (components[i] instanceof JComponent) {
-        ((JComponent) components[i]).updateUI();
+      if (components[i] instanceof JComponent jComponent) {
+        jComponent.updateUI();
         setBorderToRollover(components[i]);
       }
     }
@@ -536,8 +536,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     // Put non-rollover borders on buttons. These borders reduce the margin.
     Component[] components = c.getComponents();
     for (int i = 0; i < components.length; ++i) {
-      if (components[i] instanceof JComponent) {
-        ((JComponent) components[i]).updateUI();
+      if (components[i] instanceof JComponent jComponent) {
+        jComponent.updateUI();
         setBorderToNonRollover(components[i]);
       }
     }
@@ -573,8 +573,7 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     if (true) {
       return;
     }
-    if (c instanceof AbstractButton) {
-      AbstractButton b = (AbstractButton) c;
+    if (c instanceof AbstractButton b) {
       Border border = borderTable.get(b);
       if (border == null || border instanceof UIResource) {
         borderTable.put(b, b.getBorder());
@@ -609,16 +608,15 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     if (true) {
       return;
     }
-    if (c instanceof AbstractButton) {
-      AbstractButton b = (AbstractButton) c;
+    if (c instanceof AbstractButton b) {
       Border border = borderTable.get(b);
       if (border == null || border instanceof UIResource) {
         borderTable.put(b, b.getBorder());
       }
       // Only set the border if its the default border
       if (b.getBorder() instanceof UIResource) {
-        if (b instanceof JToggleButton) {
-          ((JToggleButton) b).setBorder(nonRolloverToggleBorder);
+        if (b instanceof JToggleButton jToggleButton) {
+          jToggleButton.setBorder(nonRolloverToggleBorder);
         } else {
           b.setBorder(nonRolloverBorder);
         }
@@ -640,8 +638,7 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
     if (true) {
       return;
     }
-    if (c instanceof AbstractButton) {
-      AbstractButton b = (AbstractButton) c;
+    if (c instanceof AbstractButton b) {
       Border border = borderTable.remove(b);
       b.setBorder(border);
       Boolean value = rolloverTable.remove(b);
@@ -679,21 +676,21 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
           floatingToolBar = createFloatingWindow(toolBar);
         }
         floatingToolBar.getContentPane().add(toolBar, BorderLayout.CENTER);
-        if (floatingToolBar instanceof Window) {
-          ((Window) floatingToolBar).pack();
+        if (floatingToolBar instanceof Window window) {
+          window.pack();
         }
-        if (floatingToolBar instanceof Window) {
-          ((Window) floatingToolBar).setLocation(floatingX, floatingY);
+        if (floatingToolBar instanceof Window window) {
+          window.setLocation(floatingX, floatingY);
         }
-        if (floatingToolBar instanceof Window) {
-          ((Window) floatingToolBar).setVisible(true);
+        if (floatingToolBar instanceof Window window) {
+          window.setVisible(true);
         }
       } else {
         if (floatingToolBar == null) {
           floatingToolBar = createFloatingWindow(toolBar);
         }
-        if (floatingToolBar instanceof Window) {
-          ((Window) floatingToolBar).setVisible(false);
+        if (floatingToolBar instanceof Window window) {
+          window.setVisible(false);
         }
         floatingToolBar.getContentPane().remove(toolBar);
         Integer constraint = getDockingConstraint(dockingSource, p);
@@ -759,11 +756,9 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
   }
 
   private boolean isBlocked(Component comp, Object constraint) {
-    if (comp instanceof Container) {
-      Container cont = (Container) comp;
+    if (comp instanceof Container cont) {
       LayoutManager lm = cont.getLayout();
-      if (lm instanceof BorderLayout) {
-        BorderLayout blm = (BorderLayout) lm;
+      if (lm instanceof BorderLayout blm) {
         Component c = blm.getLayoutComponent(cont, constraint);
         return (c != null && c != toolBar);
       }
@@ -1029,8 +1024,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
       if (evt.getSource() instanceof JToolBar) {
         JComponent c = (JComponent) evt.getSource();
         Insets insets;
-        if (c.getBorder() instanceof PaletteToolBarBorder) {
-          insets = ((PaletteToolBarBorder) c.getBorder()).getDragInsets(c);
+        if (c.getBorder() instanceof PaletteToolBarBorder paletteToolBarBorder) {
+          insets = paletteToolBarBorder.getDragInsets(c);
         } else {
           insets = c.getInsets();
         }
@@ -1098,8 +1093,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
         int orientation = ((Integer) evt.getNewValue());
         JToolBar.Separator separator;
         for (int i = 0; i < components.length; ++i) {
-          if (components[i] instanceof JToolBar.Separator) {
-            separator = (JToolBar.Separator) components[i];
+          if (components[i] instanceof JToolBar.Separator separator1) {
+            separator = separator1;
             if ((orientation == JToolBar.HORIZONTAL)) {
               separator.setOrientation(JSeparator.VERTICAL);
             } else {
@@ -1133,8 +1128,8 @@ public class PaletteToolBarUI extends ToolBarUI implements SwingConstants {
         if (floatingToolBar == null) {
           floatingToolBar = createFloatingWindow(toolBar);
         }
-        if (floatingToolBar instanceof Window) {
-          ((Window) floatingToolBar).setVisible(false);
+        if (floatingToolBar instanceof Window window) {
+          window.setVisible(false);
         }
         floatingToolBar.getContentPane().remove(toolBar);
         Integer constraint = constraintBeforeFloating;

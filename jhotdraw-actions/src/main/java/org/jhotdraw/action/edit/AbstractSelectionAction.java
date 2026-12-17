@@ -69,8 +69,8 @@ public abstract class AbstractSelectionAction extends AbstractAction {
   }
 
   protected void updateEnabled() {
-    if (target instanceof EditableComponent) {
-      setEnabled(target.isEnabled() && !((EditableComponent) target).isSelectionEmpty());
+    if (target instanceof EditableComponent editableComponent) {
+      setEnabled(target.isEnabled() && !editableComponent.isSelectionEmpty());
     } else if (target != null) {
       setEnabled(target.isEnabled());
     }

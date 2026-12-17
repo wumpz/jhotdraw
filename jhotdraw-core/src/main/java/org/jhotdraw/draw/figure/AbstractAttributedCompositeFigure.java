@@ -415,8 +415,7 @@ public abstract class AbstractAttributedCompositeFigure extends AbstractAttribut
     //       why we lay them out.
     changingDepth++;
     for (Figure child : getChildren()) {
-      if (child instanceof CompositeFigure) {
-        CompositeFigure cf = (CompositeFigure) child;
+      if (child instanceof CompositeFigure cf) {
         cf.layout(scale);
       }
     }

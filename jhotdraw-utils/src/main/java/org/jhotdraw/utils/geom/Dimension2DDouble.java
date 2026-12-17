@@ -127,8 +127,7 @@ public class Dimension2DDouble extends Dimension2D implements java.io.Serializab
   /** Checks whether two dimension objects have equal values. */
   @Override
   public boolean equals(Object obj) {
-    if (obj instanceof Dimension2DDouble) {
-      Dimension2DDouble d = (Dimension2DDouble) obj;
+    if (obj instanceof Dimension2DDouble d) {
       return (width == d.width) && (height == d.height);
     }
     return false;

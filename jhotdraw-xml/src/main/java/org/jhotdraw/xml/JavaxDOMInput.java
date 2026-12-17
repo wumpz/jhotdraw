@@ -29,7 +29,7 @@ public class JavaxDOMInput implements DOMInput {
    * This map is used to unmarshall references to objects to the XML DOM. A key in this map is a
    * String representing a marshalled reference. A value in this map is an unmarshalled Object.
    */
-  private HashMap<String, Object> idobjects = new HashMap<String, Object>();
+  private HashMap<String, Object> idobjects = new HashMap<>();
 
   /** The document used for input. */
   private Document document;
@@ -158,7 +158,7 @@ public class JavaxDOMInput implements DOMInput {
   @Override
   public boolean getAttribute(String name, boolean defaultValue) {
     String value = ((Element) current).getAttribute(name);
-    return (value.length() == 0) ? defaultValue : Boolean.valueOf(value).booleanValue();
+    return (value.length() == 0) ? defaultValue : Boolean.valueOf(value);
   }
 
   /** Returns the number of child elements of the current element. */

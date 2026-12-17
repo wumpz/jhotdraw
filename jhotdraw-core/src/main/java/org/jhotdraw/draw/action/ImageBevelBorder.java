@@ -60,8 +60,8 @@ public class ImageBevelBorder implements Border {
    */
   public ImageBevelBorder(
       Image img, Insets imageInsets, Insets borderInsets, boolean fillContentArea) {
-    if (img instanceof BufferedImage) {
-      this.image = (BufferedImage) img;
+    if (img instanceof BufferedImage bufferedImage) {
+      this.image = bufferedImage;
     } else {
       Frame f = new Frame();
       f.pack();

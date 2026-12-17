@@ -308,10 +308,9 @@ class MDIDesktopManager extends DefaultDesktopManager {
   }
 
   public JScrollPane getScrollPane() {
-    if (desktop.getParent() instanceof JViewport) {
-      JViewport viewPort = (JViewport) desktop.getParent();
-      if (viewPort.getParent() instanceof JScrollPane) {
-        return (JScrollPane) viewPort.getParent();
+    if (desktop.getParent() instanceof JViewport viewPort) {
+      if (viewPort.getParent() instanceof JScrollPane jScrollPane) {
+        return jScrollPane;
       }
     }
     return null;

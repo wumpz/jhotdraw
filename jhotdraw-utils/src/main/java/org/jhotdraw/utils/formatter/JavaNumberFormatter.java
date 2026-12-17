@@ -188,8 +188,8 @@ public class JavaNumberFormatter extends DefaultFormatter {
       return "";
     }
     StringBuilder buf = new StringBuilder();
-    if (value instanceof Double) {
-      double v = ((Double) value);
+    if (value instanceof Double aDouble) {
+      double v = aDouble;
       v = v * multiplier;
       String str;
       BigDecimal big = new BigDecimal(v);
@@ -201,8 +201,8 @@ public class JavaNumberFormatter extends DefaultFormatter {
         str = scientificFormat.format(v);
       }
       buf.append(str);
-    } else if (value instanceof Float) {
-      float v = ((Float) value);
+    } else if (value instanceof Float aFloat) {
+      float v = aFloat;
       v = (float) (v * multiplier);
       String str; // = Float.toString(v);
       BigDecimal big = new BigDecimal(v);
@@ -214,20 +214,20 @@ public class JavaNumberFormatter extends DefaultFormatter {
         str = scientificFormat.format(v);
       }
       buf.append(str);
-    } else if (value instanceof Long) {
-      long v = ((Long) value);
+    } else if (value instanceof Long aLong) {
+      long v = aLong;
       v = (long) (v * multiplier);
       buf.append(Long.toString(v));
-    } else if (value instanceof Integer) {
-      int v = ((Integer) value);
+    } else if (value instanceof Integer integer) {
+      int v = integer;
       v = (int) (v * multiplier);
       buf.append(Integer.toString(v));
-    } else if (value instanceof Byte) {
-      byte v = ((Byte) value);
+    } else if (value instanceof Byte aByte) {
+      byte v = aByte;
       v = (byte) (v * multiplier);
       buf.append(Byte.toString(v));
-    } else if (value instanceof Short) {
-      short v = ((Short) value);
+    } else if (value instanceof Short aShort) {
+      short v = aShort;
       v = (short) (v * multiplier);
       buf.append(Short.toString(v));
     }

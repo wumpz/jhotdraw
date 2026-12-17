@@ -70,8 +70,7 @@ public class ToolBarPrefsHandler implements ComponentListener, AncestorListener 
 
   private void locationChanged() {
     // FIXME : use reflection to get hold of method 'isFloating'.
-    if (toolbar.getUI() instanceof BasicToolBarUI) {
-      BasicToolBarUI ui = (BasicToolBarUI) toolbar.getUI();
+    if (toolbar.getUI() instanceof BasicToolBarUI ui) {
       boolean floating = ui.isFloating();
       prefs.putBoolean(prefsPrefix + ".isFloating", floating);
       if (floating) {
@@ -131,8 +130,8 @@ public class ToolBarPrefsHandler implements ComponentListener, AncestorListener 
 
   @Override
   public void ancestorMoved(AncestorEvent event) {
-    if (toolbar.getUI() instanceof BasicToolBarUI) {
-      if (((BasicToolBarUI) toolbar.getUI()).isFloating()) {
+    if (toolbar.getUI() instanceof BasicToolBarUI basicToolBarUI) {
+      if (basicToolBarUI.isFloating()) {
         locationChanged();
       }
     }
@@ -140,8 +139,8 @@ public class ToolBarPrefsHandler implements ComponentListener, AncestorListener 
 
   @Override
   public void ancestorRemoved(AncestorEvent event) {
-    if (toolbar.getUI() instanceof BasicToolBarUI) {
-      if (((BasicToolBarUI) toolbar.getUI()).isFloating()) {
+    if (toolbar.getUI() instanceof BasicToolBarUI basicToolBarUI) {
+      if (basicToolBarUI.isFloating()) {
         locationChanged();
       }
     }

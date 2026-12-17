@@ -341,8 +341,8 @@ public class AttributeKey<T> implements Serializable {
 
   @Override
   public boolean equals(Object that) {
-    if (that instanceof AttributeKey) {
-      return ((AttributeKey) that).key.equals(this.key);
+    if (that instanceof AttributeKey attributeKey) {
+      return attributeKey.key.equals(this.key);
     }
     return false;
   }

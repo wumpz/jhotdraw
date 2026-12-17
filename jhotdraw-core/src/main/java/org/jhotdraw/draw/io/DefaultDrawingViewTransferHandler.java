@@ -576,8 +576,8 @@ public class DefaultDrawingViewTransferHandler extends TransferHandler {
           //                    dge.startDrag(null, t, this);
           Icon icon = th.getVisualRepresentation(t);
           Image dragImage;
-          if (icon instanceof ImageIcon) {
-            dragImage = ((ImageIcon) icon).getImage();
+          if (icon instanceof ImageIcon imageIcon) {
+            dragImage = imageIcon.getImage();
           } else {
             dragImage = new BufferedImage(
                 icon.getIconWidth(), icon.getIconHeight(), BufferedImage.TYPE_INT_ARGB);

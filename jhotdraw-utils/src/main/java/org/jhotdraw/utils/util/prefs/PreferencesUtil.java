@@ -277,10 +277,10 @@ public class PreferencesUtil extends Preferences {
     window.pack();
     Dimension preferredSize = window.getPreferredSize();
     boolean resizable = true;
-    if (window instanceof Frame) {
-      resizable = ((Frame) window).isResizable();
-    } else if (window instanceof Dialog) {
-      resizable = ((Dialog) window).isResizable();
+    if (window instanceof Frame frame) {
+      resizable = frame.isResizable();
+    } else if (window instanceof Dialog dialog) {
+      resizable = dialog.isResizable();
     }
     Rectangle bounds;
     if (resizable) {

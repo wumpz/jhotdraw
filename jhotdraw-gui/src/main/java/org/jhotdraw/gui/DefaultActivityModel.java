@@ -231,8 +231,7 @@ public class DefaultActivityModel extends DefaultBoundedRangeModel implements Ac
         propertySupport.removePropertyChangeListener(l);
         break;
       }
-      if (l instanceof WeakPropertyChangeListener) {
-        WeakPropertyChangeListener wl = (WeakPropertyChangeListener) l;
+      if (l instanceof WeakPropertyChangeListener wl) {
         PropertyChangeListener target = wl.getTarget();
         if (target == listener) {
           propertySupport.removePropertyChangeListener(l);

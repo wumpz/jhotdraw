@@ -53,7 +53,7 @@ import javax.swing.*;
 public class ResourceBundleUtil implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  private static final HashSet<String> ACCELERATOR_KEYS = new HashSet<String>(
+  private static final HashSet<String> ACCELERATOR_KEYS = new HashSet<>(
       Arrays.asList(new String[] {"shift", "control", "ctrl", "meta", "alt", "altGraph"}));
 
   /** The wrapped resource bundle. */
@@ -75,7 +75,7 @@ public class ResourceBundleUtil implements Serializable {
    * The global map of property name modifiers. The key of this map is the name of the property name
    * modifier, the value of this map is a fallback chain.
    */
-  private static HashMap<String, String[]> propertyNameModifiers = new HashMap<String, String[]>();
+  private static HashMap<String, String[]> propertyNameModifiers = new HashMap<>();
 
   static {
     String osName = System.getProperty("os.name").toLowerCase();

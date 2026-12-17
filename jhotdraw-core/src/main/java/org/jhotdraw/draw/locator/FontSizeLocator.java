@@ -30,10 +30,9 @@ public class FontSizeLocator implements Locator {
   @Override
   public Locator.Position locate(Figure owner, double scale) {
     Point2D.Double p = (Point2D.Double) owner.getStartPoint().clone();
-    if (owner instanceof TextHolderFigure) {
-      p.y += ((TextHolderFigure) owner).getFontSize()
-          / AttributeKeys.getGlobalSizeFactor(owner, scale);
-      p.y += ((TextHolderFigure) owner).getInsets().top;
+    if (owner instanceof TextHolderFigure textHolderFigure) {
+      p.y += textHolderFigure.getFontSize() / AttributeKeys.getGlobalSizeFactor(owner, scale);
+      p.y += textHolderFigure.getInsets().top;
     } else {
       p.y += owner.attr().get(FONT_SIZE) / AttributeKeys.getGlobalSizeFactor(owner, scale);
     }

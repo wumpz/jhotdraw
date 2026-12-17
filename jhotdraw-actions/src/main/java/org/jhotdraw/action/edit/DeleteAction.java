@@ -101,8 +101,8 @@ public class DeleteAction extends TextAction {
           KeyboardFocusManager.getCurrentKeyboardFocusManager().getPermanentFocusOwner();
     }
     if (c != null && c.isEnabled()) {
-      if (c instanceof EditableComponent) {
-        ((EditableComponent) c).delete();
+      if (c instanceof EditableComponent editableComponent) {
+        editableComponent.delete();
       } else {
         deleteNextChar(evt);
       }

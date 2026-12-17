@@ -39,7 +39,7 @@ public class DrawingColorChooserAction extends EditorColorChooserAction {
 
   public DrawingColorChooserAction(
       DrawingEditor editor, final AttributeKey<Color> key, String name, Icon icon) {
-    this(editor, key, name, icon, new HashMap<AttributeKey<?>, Object>());
+    this(editor, key, name, icon, new HashMap<>());
   }
 
   public DrawingColorChooserAction(

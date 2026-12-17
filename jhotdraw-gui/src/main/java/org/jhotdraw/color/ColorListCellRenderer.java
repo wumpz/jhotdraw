@@ -56,8 +56,7 @@ public class ColorListCellRenderer extends DefaultListCellRenderer {
   public Component getListCellRendererComponent(
       JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
     super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-    if (value instanceof Color) {
-      Color c = (Color) value;
+    if (value instanceof Color c) {
       icon.setColor(c);
       setToolTipText(ColorUtil.toToolTipText(c));
       setText("");

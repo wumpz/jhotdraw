@@ -175,8 +175,7 @@ public class FontFamilyNode implements MutableTreeNode, Comparable<FontFamilyNod
 
   @Override
   public boolean equals(Object o) {
-    if (o instanceof FontFamilyNode) {
-      FontFamilyNode that = (FontFamilyNode) o;
+    if (o instanceof FontFamilyNode that) {
       return that.name.equals(this.name);
     }
     return false;

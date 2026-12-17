@@ -40,8 +40,7 @@ public class SetBoundsEdit extends AbstractUndoableEdit {
 
   @Override
   public boolean addEdit(UndoableEdit anEdit) {
-    if (anEdit instanceof SetBoundsEdit) {
-      SetBoundsEdit that = (SetBoundsEdit) anEdit;
+    if (anEdit instanceof SetBoundsEdit that) {
       if (that.owner == this.owner) {
         this.newAnchor = that.newAnchor;
         this.newLead = that.newLead;
@@ -54,8 +53,7 @@ public class SetBoundsEdit extends AbstractUndoableEdit {
 
   @Override
   public boolean replaceEdit(UndoableEdit anEdit) {
-    if (anEdit instanceof SetBoundsEdit) {
-      SetBoundsEdit that = (SetBoundsEdit) anEdit;
+    if (anEdit instanceof SetBoundsEdit that) {
       if (that.owner == this.owner) {
         that.oldAnchor = this.oldAnchor;
         that.oldLead = this.oldLead;

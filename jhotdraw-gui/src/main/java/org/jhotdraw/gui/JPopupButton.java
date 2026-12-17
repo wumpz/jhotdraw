@@ -284,8 +284,7 @@ public class JPopupButton extends javax.swing.JButton {
           y = getHeight();
           break;
       }
-      if (getParent() instanceof JToolBar) {
-        JToolBar toolbar = (JToolBar) getParent();
+      if (getParent() instanceof JToolBar toolbar) {
         if (toolbar.getOrientation() == JToolBar.VERTICAL) {
           y = 0;
           if (toolbar.getX() > toolbar.getParent().getInsets().left) {

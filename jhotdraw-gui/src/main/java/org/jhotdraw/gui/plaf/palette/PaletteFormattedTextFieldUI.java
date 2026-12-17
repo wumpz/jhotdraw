@@ -129,8 +129,7 @@ public class PaletteFormattedTextFieldUI extends BasicFormattedTextFieldUI {
   @Override
   public void paintBackground(Graphics g) {
     JTextComponent c = getComponent();
-    if (c.getBorder() instanceof BackdropBorder) {
-      BackdropBorder bb = (BackdropBorder) c.getBorder();
+    if (c.getBorder() instanceof BackdropBorder bb) {
       bb.getBackdropBorder().paintBorder(c, g, 0, 0, c.getWidth(), c.getHeight());
     } else {
       super.paintBackground(g);

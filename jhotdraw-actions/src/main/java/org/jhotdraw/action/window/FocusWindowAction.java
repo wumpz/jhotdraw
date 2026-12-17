@@ -114,12 +114,10 @@ public class FocusWindowAction extends AbstractAction {
     Toolkit.getDefaultToolkit().beep();
     }*/
     Component rpContainer = getRootPaneContainer();
-    if (rpContainer instanceof Frame) {
-      Frame frame = (Frame) rpContainer;
+    if (rpContainer instanceof Frame frame) {
       frame.setExtendedState(frame.getExtendedState() & ~Frame.ICONIFIED);
       frame.toFront();
-    } else if (rpContainer instanceof JInternalFrame) {
-      JInternalFrame frame = (JInternalFrame) rpContainer;
+    } else if (rpContainer instanceof JInternalFrame frame) {
       frame.toFront();
       try {
         frame.setSelected(true);

@@ -397,8 +397,8 @@ public class ButtonFactory {
     Tool tool;
     HashMap<String, Object> attributes;
     ButtonGroup group;
-    if (tb.getClientProperty("toolButtonGroup") instanceof ButtonGroup) {
-      group = (ButtonGroup) tb.getClientProperty("toolButtonGroup");
+    if (tb.getClientProperty("toolButtonGroup") instanceof ButtonGroup buttonGroup) {
+      group = buttonGroup;
     } else {
       group = new ButtonGroup();
       tb.putClientProperty("toolButtonGroup", group);
@@ -1440,9 +1440,9 @@ public class ButtonFactory {
     labels.configureToolBarButton(strokeWidthPopupButton, "attribute.strokeWidth");
     strokeWidthPopupButton.setFocusable(false);
     NumberFormat formatter = NumberFormat.getInstance();
-    if (formatter instanceof DecimalFormat) {
-      ((DecimalFormat) formatter).setMaximumFractionDigits(1);
-      ((DecimalFormat) formatter).setMinimumFractionDigits(0);
+    if (formatter instanceof DecimalFormat decimalFormat) {
+      decimalFormat.setMaximumFractionDigits(1);
+      decimalFormat.setMinimumFractionDigits(0);
     }
     for (int i = 0; i < widths.length; i++) {
       String label = Double.toString(widths[i]);

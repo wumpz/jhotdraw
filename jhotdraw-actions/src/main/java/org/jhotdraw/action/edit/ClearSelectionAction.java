@@ -71,10 +71,10 @@ public class ClearSelectionAction extends AbstractSelectionAction {
           KeyboardFocusManager.getCurrentKeyboardFocusManager().getPermanentFocusOwner();
     }
     if (c != null && c.isEnabled()) {
-      if (c instanceof EditableComponent) {
-        ((EditableComponent) c).clearSelection();
-      } else if (c instanceof JTextComponent) {
-        JTextComponent tc = ((JTextComponent) c);
+      if (c instanceof EditableComponent editableComponent) {
+        editableComponent.clearSelection();
+      } else if (c instanceof JTextComponent jTextComponent) {
+        JTextComponent tc = jTextComponent;
         tc.select(tc.getSelectionStart(), tc.getSelectionStart());
       } else {
         c.getToolkit().beep();

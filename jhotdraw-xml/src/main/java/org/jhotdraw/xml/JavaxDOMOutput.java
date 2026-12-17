@@ -45,7 +45,7 @@ public class JavaxDOMOutput implements DOMOutput {
 
   protected void reset() throws IOException {
     try {
-      objectids = new HashMap<Object, String>();
+      objectids = new HashMap<>();
       document = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
       current = document;
     } catch (ParserConfigurationException e) {
@@ -232,7 +232,7 @@ public class JavaxDOMOutput implements DOMOutput {
   @Override
   public Object getPrototype() {
     if (prototypes == null) {
-      prototypes = new HashMap<String, Object>();
+      prototypes = new HashMap<>();
     }
     if (!prototypes.containsKey(current.getNodeName())) {
       prototypes.put(current.getNodeName(), factory.createPrototype(current.getNodeName()));

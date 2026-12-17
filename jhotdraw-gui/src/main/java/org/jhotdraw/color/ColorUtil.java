@@ -107,8 +107,8 @@ public class ColorUtil {
    * @return The name.
    */
   public static String getName(ColorSpace a) {
-    if (a instanceof NamedColorSpace) {
-      return ((NamedColorSpace) a).getName();
+    if (a instanceof NamedColorSpace namedColorSpace) {
+      return namedColorSpace.getName();
     }
     if ((a instanceof ICC_ColorSpace)) {
       ICC_ColorSpace icc = (ICC_ColorSpace) a;
@@ -168,8 +168,8 @@ public class ColorUtil {
   public static void CStoRGB(ColorSpace cs, float[] colorvalue, float[] rgb) {
     if (cs.isCS_sRGB()) {
       System.arraycopy(colorvalue, 0, rgb, 0, 3);
-    } else if (cs instanceof NamedColorSpace) {
-      CStoRGB((NamedColorSpace) cs, colorvalue, rgb);
+    } else if (cs instanceof NamedColorSpace namedColorSpace) {
+      CStoRGB(namedColorSpace, colorvalue, rgb);
     } else {
       float[] tmp = cs.toRGB(colorvalue);
       System.arraycopy(tmp, 0, rgb, 0, tmp.length);
@@ -178,8 +178,8 @@ public class ColorUtil {
 
   /** Faster fromRGB method which uses the provided output array. */
   public static float[] CSfromRGB(ColorSpace cs, float[] rgb, float[] colorvalue) {
-    if (cs instanceof NamedColorSpace) {
-      CSfromRGB((NamedColorSpace) cs, rgb, colorvalue);
+    if (cs instanceof NamedColorSpace namedColorSpace) {
+      CSfromRGB(namedColorSpace, rgb, colorvalue);
     } else {
       float[] tmp = cs.fromRGB(rgb);
       System.arraycopy(tmp, 0, colorvalue, 0, tmp.length);
@@ -189,8 +189,8 @@ public class ColorUtil {
 
   /** Faster toCIEXYZ method which uses the provided output array. */
   public static float[] CStoCIEXYZ(ColorSpace cs, float[] colorvalue, float[] xyz) {
-    if (cs instanceof NamedColorSpace) {
-      CStoCIEXYZ((NamedColorSpace) cs, colorvalue, xyz);
+    if (cs instanceof NamedColorSpace namedColorSpace) {
+      CStoCIEXYZ(namedColorSpace, colorvalue, xyz);
     } else {
       float[] tmp = cs.toCIEXYZ(colorvalue);
       System.arraycopy(tmp, 0, xyz, 0, tmp.length);
@@ -200,8 +200,8 @@ public class ColorUtil {
 
   /** Faster fromCIEXYZ method which uses the provided output array. */
   public static float[] CSfromCIEXYZ(ColorSpace cs, float[] xyz, float[] colorvalue) {
-    if (cs instanceof NamedColorSpace) {
-      CSfromCIEXYZ((NamedColorSpace) cs, xyz, colorvalue);
+    if (cs instanceof NamedColorSpace namedColorSpace) {
+      CSfromCIEXYZ(namedColorSpace, xyz, colorvalue);
     } else {
       float[] tmp = cs.toRGB(xyz);
       System.arraycopy(tmp, 0, colorvalue, 0, tmp.length);

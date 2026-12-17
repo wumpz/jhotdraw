@@ -108,7 +108,7 @@ public class CSSParser {
   }
 
   private List<String> parseSelectorList(StreamTokenizer tt) throws IOException {
-    List<String> list = new ArrayList<String>();
+    List<String> list = new ArrayList<>();
     StringBuilder selector = new StringBuilder();
     boolean needsWhitespace = false;
     while (tt.nextToken() != StreamTokenizer.TT_EOF && tt.ttype != '{') {
@@ -142,7 +142,7 @@ public class CSSParser {
   }
 
   private Map<String, String> parseDeclarationMap(StreamTokenizer tt) throws IOException {
-    HashMap<String, String> map = new HashMap<String, String>();
+    HashMap<String, String> map = new HashMap<>();
     do {
       // Parse key
       StringBuilder key = new StringBuilder();

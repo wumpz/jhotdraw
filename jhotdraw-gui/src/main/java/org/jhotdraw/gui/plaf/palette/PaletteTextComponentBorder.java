@@ -58,9 +58,8 @@ public class PaletteTextComponentBorder implements Border, UIResource {
 
   private String getSegmentPosition(Component c) {
     String segmentPosition = null;
-    if (c instanceof JComponent) {
-      segmentPosition =
-          (String) ((JComponent) c).getClientProperty("Palette.Component.segmentPosition");
+    if (c instanceof JComponent jComponent) {
+      segmentPosition = (String) jComponent.getClientProperty("Palette.Component.segmentPosition");
     }
     return (segmentPosition == null) ? "only" : segmentPosition;
   }

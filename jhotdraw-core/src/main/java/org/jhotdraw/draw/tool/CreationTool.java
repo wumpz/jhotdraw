@@ -204,8 +204,8 @@ public class CreationTool extends AbstractTool implements CoordinateDataSupplier
     super.deactivate(editor);
     getView().setCursor(Cursor.getDefaultCursor());
     if (createdFigure != null) {
-      if (createdFigure instanceof CompositeFigure) {
-        ((CompositeFigure) createdFigure).layout(getView().getScaleFactor());
+      if (createdFigure instanceof CompositeFigure compositeFigure) {
+        compositeFigure.layout(getView().getScaleFactor());
       }
       createdFigure = null;
     }
@@ -309,8 +309,8 @@ public class CreationTool extends AbstractTool implements CoordinateDataSupplier
                   createdFigure));
           createdFigure.changed();
         }
-        if (createdFigure instanceof CompositeFigure) {
-          ((CompositeFigure) createdFigure).layout(getView().getScaleFactor());
+        if (createdFigure instanceof CompositeFigure compositeFigure) {
+          compositeFigure.layout(getView().getScaleFactor());
         }
 
         processCreatedFigureBeforeAddingToDocument(createdFigure);

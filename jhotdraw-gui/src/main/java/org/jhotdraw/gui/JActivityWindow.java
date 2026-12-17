@@ -382,8 +382,8 @@ public class JActivityWindow extends javax.swing.JFrame {
   private void cancelAll(java.awt.event.ActionEvent evt) { // GEN-FIRST:event_cancelAll
     Component[] components = progressPanel.getComponents();
     for (Component component : components) {
-      if (component instanceof JActivityView) {
-        ((JActivityView) component).getModel().cancel();
+      if (component instanceof JActivityView jActivityView) {
+        jActivityView.getModel().cancel();
       }
     }
   } // GEN-LAST:event_cancelAll

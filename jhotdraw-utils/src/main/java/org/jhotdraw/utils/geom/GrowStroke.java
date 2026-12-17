@@ -37,12 +37,12 @@ public class GrowStroke extends DoubleStroke {
     BezierPath bp = new BezierPath();
     Path2D.Double left = new Path2D.Double();
     Path2D.Double right = new Path2D.Double();
-    if (s instanceof Path2D.Double) {
-      left.setWindingRule(((Path2D.Double) s).getWindingRule());
-      right.setWindingRule(((Path2D.Double) s).getWindingRule());
-    } else if (s instanceof BezierPath) {
-      left.setWindingRule(((BezierPath) s).getWindingRule());
-      right.setWindingRule(((BezierPath) s).getWindingRule());
+    if (s instanceof Path2D.Double aDouble) {
+      left.setWindingRule(aDouble.getWindingRule());
+      right.setWindingRule(aDouble.getWindingRule());
+    } else if (s instanceof BezierPath bezierPath) {
+      left.setWindingRule(bezierPath.getWindingRule());
+      right.setWindingRule(bezierPath.getWindingRule());
     }
     double[] coords = new double[6];
     // FIXME - We only do a flattened path

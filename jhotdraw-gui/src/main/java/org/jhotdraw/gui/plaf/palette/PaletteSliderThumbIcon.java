@@ -95,8 +95,7 @@ public class PaletteSliderThumbIcon extends MultiIcon {
   protected Icon getIcon(Component c) {
     Icon icon;
     boolean isActive = true; // QuaquaUtilities.isOnActiveWindow(c);
-    if (c instanceof JSlider) {
-      JSlider slider = (JSlider) c;
+    if (c instanceof JSlider slider) {
       if (isActive) {
         if (c.isEnabled()) {
           if (slider.getModel().getValueIsAdjusting()) {

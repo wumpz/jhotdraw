@@ -54,7 +54,7 @@ public class DefaultAttributeAction extends AbstractSelectedAction {
 
   public DefaultAttributeAction(
       DrawingEditor editor, AttributeKey<?>[] keys, String name, Icon icon) {
-    this(editor, keys, name, icon, new HashMap<AttributeKey<?>, Object>());
+    this(editor, keys, name, icon, new HashMap<>());
   }
 
   public DefaultAttributeAction(

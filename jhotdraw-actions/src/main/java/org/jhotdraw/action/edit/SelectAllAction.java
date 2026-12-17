@@ -71,10 +71,10 @@ public class SelectAllAction extends AbstractSelectionAction {
           KeyboardFocusManager.getCurrentKeyboardFocusManager().getPermanentFocusOwner();
     }
     if (c != null && c.isEnabled()) {
-      if (c instanceof EditableComponent) {
-        ((EditableComponent) c).selectAll();
-      } else if (c instanceof JTextComponent) {
-        ((JTextComponent) c).selectAll();
+      if (c instanceof EditableComponent editableComponent) {
+        editableComponent.selectAll();
+      } else if (c instanceof JTextComponent jTextComponent) {
+        jTextComponent.selectAll();
       } else {
         c.getToolkit().beep();
       }

@@ -123,8 +123,7 @@ public class FontChooserHandler extends AbstractSelectedAction implements Proper
       isUpdating++;
       if (getView().getSelectionCount() > 0 /*&& fontChooser.isShowing()*/) {
         for (Figure f : getView().getSelectedFigures()) {
-          if (f instanceof TextHolderFigure) {
-            TextHolderFigure thf = (TextHolderFigure) f;
+          if (f instanceof TextHolderFigure thf) {
             fontChooser.setSelectedFont(thf.getFont());
             break;
           }

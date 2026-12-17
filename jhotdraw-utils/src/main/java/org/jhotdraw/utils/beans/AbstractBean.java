@@ -56,8 +56,7 @@ public class AbstractBean extends Object implements java.io.Serializable, Clonea
         propertySupport.removePropertyChangeListener(l);
         break;
       }
-      if (l instanceof WeakPropertyChangeListener) {
-        WeakPropertyChangeListener wl = (WeakPropertyChangeListener) l;
+      if (l instanceof WeakPropertyChangeListener wl) {
         PropertyChangeListener target = wl.getTarget();
         if (target == listener) {
           propertySupport.removePropertyChangeListener(l);
@@ -84,8 +83,7 @@ public class AbstractBean extends Object implements java.io.Serializable, Clonea
         propertySupport.removePropertyChangeListener(propertyName, l);
         break;
       }
-      if (l instanceof WeakPropertyChangeListener) {
-        WeakPropertyChangeListener wl = (WeakPropertyChangeListener) l;
+      if (l instanceof WeakPropertyChangeListener wl) {
         PropertyChangeListener target = wl.getTarget();
         if (target == listener) {
           propertySupport.removePropertyChangeListener(propertyName, l);

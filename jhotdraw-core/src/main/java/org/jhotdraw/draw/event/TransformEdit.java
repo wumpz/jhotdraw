@@ -53,8 +53,7 @@ public class TransformEdit extends AbstractUndoableEdit {
 
   @Override
   public boolean addEdit(UndoableEdit anEdit) {
-    if (anEdit instanceof TransformEdit) {
-      TransformEdit that = (TransformEdit) anEdit;
+    if (anEdit instanceof TransformEdit that) {
       if (that.figures == this.figures) {
         this.tx.concatenate(that.tx);
         that.die();
@@ -66,8 +65,7 @@ public class TransformEdit extends AbstractUndoableEdit {
 
   @Override
   public boolean replaceEdit(UndoableEdit anEdit) {
-    if (anEdit instanceof TransformEdit) {
-      TransformEdit that = (TransformEdit) anEdit;
+    if (anEdit instanceof TransformEdit that) {
       if (that.figures == this.figures) {
         this.tx.preConcatenate(that.tx);
         that.die();

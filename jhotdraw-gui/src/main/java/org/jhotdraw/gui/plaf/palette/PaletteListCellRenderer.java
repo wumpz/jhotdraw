@@ -74,8 +74,8 @@ public class PaletteListCellRenderer extends DefaultListCellRenderer {
       setBackground(list.getBackground());
       setForeground(list.getForeground());
     }
-    if (value instanceof Icon) {
-      setIcon((Icon) value);
+    if (value instanceof Icon icon) {
+      setIcon(icon);
       setText("");
     } else {
       setIcon(null);

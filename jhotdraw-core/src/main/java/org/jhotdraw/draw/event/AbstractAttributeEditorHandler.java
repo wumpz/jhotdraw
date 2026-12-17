@@ -160,8 +160,8 @@ public abstract class AbstractAttributeEditorHandler<T> implements Disposable {
 
     @Override
     public boolean replaceEdit(UndoableEdit anEdit) {
-      if (anEdit instanceof UndoableAttributeEdit) {
-        return ((UndoableAttributeEdit) anEdit).editUndoData == this.editUndoData;
+      if (anEdit instanceof UndoableAttributeEdit undoableAttributeEdit) {
+        return undoableAttributeEdit.editUndoData == this.editUndoData;
       }
       return false;
     }

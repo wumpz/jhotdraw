@@ -239,8 +239,7 @@ public class BezierPath implements Shape, Serializable, Cloneable {
 
     @Override
     public boolean equals(Object o) {
-      if (o instanceof BezierPath.Node) {
-        BezierPath.Node that = (BezierPath.Node) o;
+      if (o instanceof BezierPath.Node that) {
         return that.mask == this.mask
             && Arrays.equals(that.x, this.x)
             && Arrays.equals(that.y, this.y);
