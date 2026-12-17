@@ -4,6 +4,9 @@
 
 ## News
 
+* version 11
+  * JDK 25
+
 > **ATTENTION**: Due to the refactoring in 10.0-SNAPSHOT this version breaks API of JHotdraw. Some adaptions are needed, e.g.: attributes now using `attr()`, ...
 
 * heavy restructuring of classes and interfaces and cleanup
